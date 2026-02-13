@@ -128,6 +128,45 @@ Run the script for inference:
 ./inference.sh
 ```
 
+### 3. Modal Cloud Deployment
+
+Deploy and run inference on Modal cloud with GPU support:
+
+```bash
+# Install Modal
+pip install modal
+
+# Setup Modal (one-time authentication)
+modal setup
+
+# Deploy the app
+modal deploy modal_app.py
+
+# Download models to Modal volume (first time only)
+modal run modal_app.py::download_models
+
+# Run inference
+modal run modal_app.py --video-path assets/demo1_video.mp4 --audio-path assets/demo1_audio.wav --output-path output.mp4
+```
+
+Or use the helper script:
+
+```bash
+./modal_deploy.sh setup      # One-time setup
+./modal_deploy.sh deploy     # Deploy to Modal
+./modal_deploy.sh download   # Download models
+./modal_deploy.sh run assets/demo1_video.mp4 assets/demo1_audio.wav output.mp4
+```
+
+You can also use the Python client:
+
+```python
+from modal_client import LatentSyncClient
+
+client = LatentSyncClient()
+client.generate("video.mp4", "audio.wav", "output.mp4", inference_steps=20, guidance_scale=1.5)
+```
+
 You can try adjusting the following inference parameters to achieve better results:
 
 - `inference_steps` [20-50]: A higher value improves visual quality but slows down the generation speed.
